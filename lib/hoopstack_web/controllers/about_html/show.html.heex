@@ -1,0 +1,243 @@
+<div class="min-h-screen bg-page text-ink font-body">
+  <div class="max-w-[820px] mx-auto px-6 py-10">
+    <header class="flex items-center justify-between gap-4 border-b border-hair pb-5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-[17px] h-[17px] rounded-full border-[3px] border-brand"></div>
+        <span class="font-display font-extrabold text-lg tracking-tight">hoopstack</span>
+      </div>
+      <a
+        href={~p"/"}
+        class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted hover:text-ink"
+      >
+        ← Wróć do aplikacji
+      </a>
+    </header>
+
+    <h1 class="font-display font-extrabold text-[38px] leading-[1.05] tracking-tight mt-9">
+      O aplikacji
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed text-muted max-w-[680px]">
+      Hoopstack łączy dwie niezależne oceny zawodnika koszykówki — jego samoocenę oraz ocenę
+      trenera — i zamienia je w jedno uzgodnione podsumowanie rozwojowe dla trenera oraz
+      spersonalizowany trening dla zawodnika. Nic nie jest „uśredniane”: tam, gdzie obie oceny
+      się zgadzają, dostajesz potwierdzone mocne strony; tam, gdzie się różnią, widzisz to
+      wprost — bez rozstrzygania za Ciebie.
+    </p>
+
+    <section class="mt-11">
+      <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+        Jak to działa
+      </h2>
+      <ol class="mt-4 flex flex-col gap-3.5">
+        <li class="flex gap-4 bg-panel border border-hair rounded-xl px-5 py-4">
+          <span class="font-mono font-bold text-brand">1</span>
+          <span class="leading-relaxed">
+            <strong>Trener wgrywa ocenę</strong> w formacie JSON — przeciąga plik na aplikację.
+          </span>
+        </li>
+        <li class="flex gap-4 bg-panel border border-hair rounded-xl px-5 py-4">
+          <span class="font-mono font-bold text-brand">2</span>
+          <span class="leading-relaxed">
+            <strong>Silnik analizuje odpowiedzi</strong> — porządkuje je, wychwytuje braki
+            i niespójności, a następnie zestawia perspektywę zawodnika z perspektywą trenera.
+          </span>
+        </li>
+        <li class="flex gap-4 bg-panel border border-hair rounded-xl px-5 py-4">
+          <span class="font-mono font-bold text-brand">3</span>
+          <span class="leading-relaxed">
+            <strong>Trener czyta podsumowanie</strong> — od czego zacząć, potwierdzone mocne
+            strony, nad czym pracować najpierw oraz punkty do pogodzenia.
+          </span>
+        </li>
+        <li class="flex gap-4 bg-panel border border-hair rounded-xl px-5 py-4">
+          <span class="font-mono font-bold text-brand">4</span>
+          <span class="leading-relaxed">
+            <strong>Trener przekazuje link</strong> (lub kod QR) zawodnikowi. Zawodnik otwiera go
+            i od razu dostaje gotowy trening — bez logowania.
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="mt-11 grid md:grid-cols-2 gap-5">
+      <div class="bg-panel border border-hair rounded-xl px-5 py-5">
+        <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+          Co robi trener
+        </h2>
+        <ul class="mt-3.5 flex flex-col gap-2.5 text-[15px] leading-relaxed text-muted">
+          <li>
+            Wgrywa ocenę (JSON). Nową może wgrać w każdej chwili — podsumowanie przelicza się od nowa.
+          </li>
+          <li>Czyta uzgodnione podsumowanie i decyduje, na czym skupić pracę.</li>
+          <li>Udostępnia zawodnikowi link (lub kod QR) do treningu.</li>
+        </ul>
+      </div>
+      <div class="bg-panel border border-hair rounded-xl px-5 py-5">
+        <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+          Co robi zawodnik (player)
+        </h2>
+        <ul class="mt-3.5 flex flex-col gap-2.5 text-[15px] leading-relaxed text-muted">
+          <li>Otwiera link na telefonie — bez konta i bez logowania (link jest przepustką).</li>
+          <li>
+            Przechodzi przez kolejne ćwiczenia: rozgrzewka, decyzje, umiejętności, schłodzenie.
+          </li>
+          <li>
+            W ćwiczeniu <strong class="text-ink">Live Cue Series</strong> reaguje na losowe
+            komendy (<span class="text-brand font-semibold">PRAWO / LEWO / RZUT</span>) wypowiadane
+            przez aplikację — trenuje reakcję i czytanie gry, a nie wyuczoną sekwencję.
+          </li>
+          <li>
+            Postęp zapisuje się lokalnie, więc można wrócić do treningu w tym samym miejscu.
+          </li>
+        </ul>
+        <p class="mt-3.5 font-mono text-[11px] text-muted">
+          Strona gracza to demo przyszłej aplikacji mobilnej.
+        </p>
+        <a
+          href={~p"/about/adaptation"}
+          class="mt-3 inline-block font-mono text-[11px] tracking-[0.12em] uppercase text-brand hover:text-ink"
+        >
+          Dlaczego Live Cue Series? Przeczytaj notatkę →
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-11">
+      <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+        Parametry oceny
+      </h2>
+      <p class="mt-3 text-[15px] leading-relaxed text-muted max-w-[680px]">
+        Ocena obejmuje kilka obszarów. W każdym z nich pytamy zarówno zawodnika, jak i trenera —
+        dzięki temu widać, gdzie obie perspektywy się spotykają, a gdzie rozchodzą.
+      </p>
+      <dl class="mt-5 flex flex-col divide-y divide-hair border-y border-hair">
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Rola</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Główna pozycja, czego oczekuje trener, jasność roli oraz wykonanie pod presją.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Podejmowanie decyzji</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Czy zawodnik decyduje z wyprzedzeniem (zanim przeczyta grę), jak czyta rotacje
+            i jaka jest jakość wyboru rzutu.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Rzut</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Najlepszy procentowo rzut, rzuty których unika oraz catch-and-shoot z otwartej pozycji.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Mentalność</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Reakcja na błędy, czas resetu, opanowanie, poziom rywalizacji i otwartość na uwagi.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Rozwój</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Deklarowany czas pracy w tygodniu, udział „czytania na żywo” i największy ogranicznik.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Obszary umiejętności</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Catch-and-shoot, gra z kozła (pull-up z prawej i z lewej), wykończenie (przez kontakt
+            i mimo długości rąk obrony), czytanie gry (rotacje pomocy, zaufanie przy końcu akcji,
+            spadek przy zmęczeniu), obrona (postawa, doskok, ustawienie, „silnik”) oraz
+            regularność z meczu na mecz.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Fizis</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Warunki względem pozycji, pierwszy krok, zmiana tempa i wykorzystanie wyskoku.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Plan rozwoju</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Sytuacja w sezonie, inny uprawiany sport, deklarowane zaangażowanie oraz wybrane
+            priorytety i oczekiwane efekty.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="mt-11">
+      <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+        Skale i formaty odpowiedzi
+      </h2>
+      <ul class="mt-4 flex flex-col gap-2.5 text-[15px] leading-relaxed text-muted max-w-[680px]">
+        <li>
+          <strong class="text-ink">Ocena 1–10</strong>
+          — np. jasność roli, pewność siebie, poszczególne umiejętności.
+        </li>
+        <li>
+          <strong class="text-ink">Częstotliwość</strong>
+          — Nigdy / Rzadko / Czasami / Często / Zawsze.
+        </li>
+        <li>
+          <strong class="text-ink">Opisy i zakresy</strong>
+          — np. przedział trafień, czas resetu, kontekst sezonu (wybór z listy) oraz notatki tekstowe.
+        </li>
+      </ul>
+      <p class="mt-3.5 text-[15px] leading-relaxed text-muted max-w-[680px]">
+        Odpowiedzi, których nie da się jednoznacznie odczytać (puste lub nietypowe), nie są
+        zgadywane — trafiają do sekcji <strong class="text-ink">Jakość danych</strong>.
+      </p>
+    </section>
+
+    <section class="mt-11">
+      <h2 class="font-mono font-bold text-[13px] tracking-[0.18em] uppercase text-brand">
+        Jak czytać podsumowanie trenera
+      </h2>
+      <dl class="mt-5 flex flex-col divide-y divide-hair border-y border-hair">
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Start here / Zacznij tutaj</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Jedna zmiana o największej dźwigni — od niej warto zacząć pracę.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Potwierdzone mocne strony</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Obszary, w których zawodnik i trener zgodnie oceniają wysoko.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Nad czym najpierw</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Luki i asymetrie (np. rzut z prawej vs z lewej) do pracy w pierwszej kolejności.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Do pogodzenia</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Miejsca, gdzie obie oceny się różnią: kontekst sezonu, dopasowanie priorytetów
+            (kotwica / martwy punkt / przeważony) oraz sprzeczności (np. deklarowany najlepszy
+            rzut vs realny zasięg trafień) — pokazane wprost, nierozstrzygnięte.
+          </dd>
+        </div>
+        <div class="grid md:grid-cols-[200px_1fr] gap-2 md:gap-6 py-4">
+          <dt class="font-display font-semibold text-[15px]">Jakość danych</dt>
+          <dd class="text-[15px] leading-relaxed text-muted">
+            Które pola pominięto lub zignorowano — żeby podsumowanie pozostało uczciwe.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer class="mt-12 pt-6 border-t border-hair">
+      <a
+        href={~p"/"}
+        class="inline-block bg-brand rounded-lg text-[#1a0c05] font-bold text-[13px] px-5 py-2.5"
+      >
+        Wróć do aplikacji
+      </a>
+    </footer>
+  </div>
+</div>

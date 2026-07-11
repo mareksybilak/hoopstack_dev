@@ -1,0 +1,47 @@
+<div class="min-h-screen flex items-center justify-center bg-page text-ink font-body">
+  <div class="w-[340px]">
+    <div class="flex flex-col items-center gap-3 mb-9">
+      <div class="w-10 h-10 rounded-full border-[5px] border-brand"></div>
+      <span class="font-display font-extrabold text-3xl tracking-tight">hoopstack</span>
+    </div>
+
+    <.form :let={_f} for={%{}} action={~p"/login"} method="post" class="flex flex-col gap-3">
+      <label class="font-mono text-xs text-muted">
+        Username
+        <input
+          type="text"
+          name="username"
+          value={if @show_demo, do: "coach", else: ""}
+          class="mt-1.5 w-full bg-panel border border-hair2 rounded-[10px] px-3.5 py-3 text-ink"
+        />
+      </label>
+      <label class="font-mono text-xs text-muted">
+        Password
+        <input
+          type="password"
+          name="password"
+          class="mt-1.5 w-full bg-panel border border-hair2 rounded-[10px] px-3.5 py-3 text-ink"
+        />
+      </label>
+
+      <div
+        :if={@error}
+        class="text-sm text-ink px-3 py-2.5 border border-hair2 border-l-[3px] border-l-muted rounded-lg bg-panel"
+      >
+        {@error}
+      </div>
+
+      <button
+        type="submit"
+        class="mt-1.5 w-full bg-brand rounded-[10px] text-[#180B05] font-bold py-3.5 cursor-pointer"
+      >
+        Sign in
+      </button>
+
+      <div :if={@show_demo} class="mt-4 text-center font-mono text-xs text-muted leading-relaxed">
+        Development mode — sign in with <span class="text-ink">coach</span>
+        / <span class="text-ink">hoopstack</span>.
+      </div>
+    </.form>
+  </div>
+</div>
